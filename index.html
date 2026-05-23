@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <style>
+        body { 
+            margin: 0; font-family: 'Montserrat', sans-serif; 
+            background: #0a0a0a; /* Hitam pekat untuk kontras tinggi */
+            color: #ffffff;
+            height: 100vh; 
+            display: flex; justify-content: center; align-items: center; 
+        }
+        
+        /* Hero Section */
+        .hero { text-align: center; transition: 0.8s; }
+        button { 
+            padding: 18px 45px; font-size: 18px; cursor: pointer; 
+            border: 2px solid #9d4edd; /* Warna Neon Purple */
+            background: transparent; color: #fff;
+            border-radius: 50px; transition: 0.4s; letter-spacing: 2px;
+            text-transform: uppercase; font-weight: bold;
+        }
+        button:hover { 
+            background: #9d4edd; 
+            box-shadow: 0 0 20px #9d4edd; /* Efek glowing */
+        }
+
+        /* Content Section */
+        #content { display: none; text-align: center; }
+        
+        #content img { 
+            width: 300px; border-radius: 20px; 
+            border: 3px solid #9d4edd;
+            filter: blur(15px) brightness(0.5); 
+            opacity: 0;
+            transition: all 1.5s ease; 
+        }
+
+        #content.show-img img { 
+            filter: blur(0px) brightness(1); 
+            opacity: 1; 
+        }
+        
+        .fade-in-text { 
+            opacity: 0; 
+            transform: translateY(20px); 
+            transition: 1s ease; 
+            margin-top: 20px;
+            color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero" id="hero">
+        <h2 style="color: #9d4edd; font-weight: 600; letter-spacing: 3px;">YUKIXPUKI</h2>
+        <button onclick="startExperience()">Masuk ke Dunia</button>
+    </div>
+
+    <div id="content">
+        <img src="avatar jari tengah.jpg" id="myImage" alt="Yukixpuki Style">
+        <h1 class="fade-in-text" id="text1">Terima kasih telah berkunjung.</h1>
+        <h2 class="fade-in-text" id="text2" style="color: #9d4edd;">Kamu sangat keren hari ini!</h2>
+    </div>
+
+    <script>
+        function startExperience() {
+            document.getElementById('hero').style.display = 'none';
+            const content = document.getElementById('content');
+            content.style.display = 'block';
+
+            setTimeout(() => { content.classList.add('show-img'); }, 100);
+            setTimeout(() => { 
+                const t1 = document.getElementById('text1');
+                t1.style.opacity = '1'; t1.style.transform = 'translateY(0)'; 
+            }, 1500);
+            setTimeout(() => { 
+                const t2 = document.getElementById('text2');
+                t2.style.opacity = '1'; t2.style.transform = 'translateY(0)'; 
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
